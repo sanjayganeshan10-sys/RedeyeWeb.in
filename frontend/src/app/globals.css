@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian-900: #0a0a0a;
+  --color-obsidian-800: #111111;
+  --color-obsidian-700: #1a1a1a;
+  --color-crimson-red: #ff0000;
+  --color-crimson-glow: #ff3333;
+  --color-crimson-dark: #cc0000;
+  --color-electric-blue: #2563eb;
+  --color-electric-glow: #3b82f6;
+
+  --animate-pulse-glow: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 15s linear infinite;
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.8));
+    }
+    50% {
+      opacity: 0.7;
+      filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5));
+    }
+  }
+}
+
+:root {
+  --background: #050505;
+  --foreground: #f4f4f5;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.glass-card {
+  background-color: rgba(10, 10, 10, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.glow-text-red {
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.5), 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.glow-text-blue {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(37, 99, 235, 0.3);
+}
+
+.data-stream {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(59, 130, 246, 0.5), transparent);
+  animation: dataStreamDown 3s linear infinite;
+}
+
+@keyframes dataStreamDown {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.eye-core {
+  width: 10rem;
+  height: 5rem;
+  border-radius: 100%;
+  background-color: var(--color-crimson-red);
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  animation: var(--animate-pulse-glow);
+}
+
+.eye-iris {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  background-color: var(--color-crimson-dark);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  animation: var(--animate-spin-slow);
+}
