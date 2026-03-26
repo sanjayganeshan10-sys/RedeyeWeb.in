@@ -1,0 +1,22 @@
+services:
+  # Full Stack Web Service (Serves both Express backend & static Next.js frontend)
+  - type: web
+    name: redeyeweb-fullstack
+    env: node
+    plan: free
+    repo: https://github.com/your-username/your-repo # Update this when you host on GitHub
+    rootDir: .
+    buildCommand: npm --prefix frontend install && npm --prefix frontend run build && npm --prefix backend install
+    startCommand: npm --prefix backend start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: redeyeweb-db
+          property: connectionString
+
+# PostgreSQL Database
+databases:
+  - name: redeyeweb-db
+    databaseName: redeyewebdb
+    user: redeyewebuser
+    plan: free

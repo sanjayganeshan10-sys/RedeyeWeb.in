@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { Pool } = require('pg');
-
+const path = require('path');
 const app = express();
 const port = process.env.PORT || 5000;
 
@@ -103,6 +103,14 @@ app.post('/api/contact', async (req, res) => {
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'RedEyeWeb API is running' });
+});
+
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, '../frontend/out')));
+
+// Catch-all route to serve the Next.js app for any non-API routes
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/out/index.html'));
 });
 
 app.listen(port, '0.0.0.0', () => {
